@@ -1,0 +1,279 @@
+/* =========================================================================
+   全球設定與變數
+   ========================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap');
+
+:root {
+    --bg-color-start: #0f0c29;
+    --bg-color-mid: #302b63;
+    --bg-color-end: #24243e;
+    --text-color: #e0e0e0;
+    --primary-color: #8a2be2;
+    --secondary-color: #ffd700;
+    --card-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Noto Sans TC', sans-serif;
+    /* 神秘感漸層背景 */
+    background: linear-gradient(135deg, var(--bg-color-start), var(--bg-color-mid), var(--bg-color-end));
+    background-size: 200% 200%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =========================================================================
+   星空背景動畫
+   ========================================================================= */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    animation: twinkle infinite alternate;
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); box-shadow: 0 0 8px white; }
+}
+
+/* =========================================================================
+   主容器與通用元件
+   ========================================================================= */
+.container {
+    max-width: 600px;
+    width: 90%;
+    background: rgba(15, 12, 41, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(138, 43, 226, 0.4);
+    position: relative;
+    z-index: 1;
+}
+
+h1 {
+    color: var(--secondary-color);
+    font-size: 2rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+}
+
+p {
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
+
+.crystal-ball {
+    font-size: 5rem;
+    margin: 20px 0;
+    text-shadow: 0 0 30px rgba(138, 43, 226, 0.8);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+button {
+    background: linear-gradient(45deg, var(--primary-color), #4b0082);
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 1.2rem;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+    font-weight: bold;
+    margin-top: 20px;
+    outline: none;
+    font-family: inherit;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(138, 43, 226, 0.7);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================================================
+   載入動畫 (魔法陣)
+   ========================================================================= */
+.magic-circle {
+    width: 100px;
+    height: 100px;
+    border: 4px dashed var(--secondary-color);
+    border-radius: 50%;
+    margin: 30px auto;
+    animation: spin 4s linear infinite;
+    position: relative;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+}
+
+.magic-circle::after {
+    content: "✡";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    text-shadow: 0 0 15px var(--primary-color);
+    animation: counter-spin 4s linear infinite;
+}
+
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes counter-spin { 100% { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+.pulsate {
+    animation: pulse 1.5s infinite;
+    color: var(--secondary-color);
+    letter-spacing: 2px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255,215,0,0.8); }
+    50% { opacity: 0.5; text-shadow: 0 0 5px rgba(255,215,0,0.3); }
+}
+
+/* =========================================================================
+   結果頁面樣式
+   ========================================================================= */
+#result-title {
+    color: var(--secondary-color);
+    font-size: 2.2rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 15px;
+    text-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    animation: fadeInDown 0.8s ease forwards;
+}
+
+.result-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 15px 20px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    transition: transform 0.3s ease, background 0.3s ease;
+    text-align: left;
+}
+
+.card:hover {
+    transform: translateX(5px);
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 215, 0, 0.3);
+}
+
+.card-icon {
+    font-size: 2rem;
+    margin-right: 20px;
+    min-width: 45px;
+    text-align: center;
+}
+
+.card-content h3 {
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.card-content p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--text-color);
+    opacity: 0.85;
+}
+
+.closing-text {
+    font-weight: bold;
+    color: var(--secondary-color);
+    font-size: 1.25rem;
+    margin: 30px 0 20px;
+    font-style: italic;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* RWD 響應式設計：適合手機與平板 */
+@media (min-width: 480px) {
+    .result-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+    .card {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px 15px;
+    }
+    .card:hover {
+        transform: translateY(-5px);
+    }
+    .card-icon {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+    .card-content h3, .card-content p {
+        text-align: center;
+    }
+}
+
+/* 結果頁進場小動畫 */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神秘星盤占卜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="stars-container"></div>
+    <div class="container">
+        <!-- 首頁區塊 -->
+        <div id="welcome-screen">
+            <h1>🔮 神秘星盤占卜</h1>
+            <p>透過宇宙的呢喃，看透你近期的運勢走向。<br>請靜下心來，點擊下方按鈕開始預測。</p>
+            <div class="crystal-ball" id="crystal-ball">🔮</div>
+            <button id="start-btn">開始占卜</button>
+        </div>
+
+        <!-- 載入動畫區塊 -->
+        <div id="loading-screen" class="hidden">
+            <h2 class="pulsate">與星辰連結中...</h2>
+            <div class="magic-circle"></div>
+        </div>
+
+        <!-- 結果展示區塊 -->
+        <div id="result-screen" class="hidden">
+            <h2 id="result-title"></h2>
+
+            <div class="result-cards">
+                <div class="card">
+                    <div class="card-icon">💼</div>
+                    <div class="card-content">
+                        <h3>工作</h3>
+                        <p id="result-work"></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📚</div>
+                    <div class="card-content">
+                        <h3>學業</h3>
+                        <p id="result-study"></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">❤️</div>
+                    <div class="card-content">
+                        <h3>愛情</h3>
+                        <p id="result-love"></p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <div class="card-content">
+                        <h3>金錢</h3>
+                        <p id="result-money"></p>
+                    </div>
+                </div>
+            </div>
+
+            <p id="result-closing" class="closing-text"></p>
+
+            <button id="retry-btn">再占卜一次</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
